@@ -22,5 +22,11 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@satu-plus.kz',
             'password' => bcrypt('147896'),
         ]);
+
+        User::factory()->create([
+            'name' => 'Firestarter',
+            'email' => 'catch22@profiversity.com',
+            'password' => bcrypt('NJLOED900554'),
+        ]);
     }
 }
