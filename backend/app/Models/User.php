@@ -8,6 +8,7 @@ use Filament\Models\Contracts\HasTenants;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -55,7 +56,9 @@ class User extends Authenticatable implements FilamentUser, HasTenants
 
     public function teams(): BelongsToMany
     {
-        return $this->belongsToMany(Team::class);
+        return $this->belongsToMany(Team::class)
+            ->withPivot('role')
+            ->withTimestamps();
     }
 
     public function getTenants(Panel $panel): Collection
@@ -72,4 +75,13 @@ class User extends Authenticatable implements FilamentUser, HasTenants
     {
         return true;
     }
+
+    public function pointOfSales(): BelongsToMany
+    {
+        return $this
+            ->belongsToMany(PointOfSale::class)
+            ->withTimestamps();
+    }
+
+
 }

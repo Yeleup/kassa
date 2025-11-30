@@ -10,17 +10,16 @@ use Illuminate\Http\Request;
 
 class ProfilePointOfSaleController extends Controller
 {
-    public function select(Request $request): RedirectResponse
+    public function select(Request $request, $tenant): RedirectResponse
     {
         $user = Filament::auth()->user();
-        $team = Filament::getTenant();
 
-        abort_unless($user && $team, 403);
+        abort_unless($user && $tenant, 403);
 
         $posId = $request->integer('point_of_sale_id');
 
         $pos = PointOfSale::query()
-            ->where('team_id', $team->id)
+            ->where('team_id', $tenant)
             ->whereHas('users', fn ($q) => $q->whereKey($user->id))
             ->findOrFail($posId);
 
